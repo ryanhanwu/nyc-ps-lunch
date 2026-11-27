@@ -21,7 +21,7 @@
   <div class="flex landscape:flex--row landscape:flex--between landscape:flex--center-y gap--small lg:gap--medium portrait:flex--col portrait:flex--left portrait:flex--top portrait:gap--xsmall">
     <div class="flex flex--row flex--left flex--center-y gap--small no-shrink">
       <span class="no-shrink label label--inverted lg:label--large">{{ current_day.status_label | default: "TODAY" }}</span>
-      <span class="value value--small lg:value--base portrait:value--xsmall lg:portrait:value--base no-shrink"><strong>{{ current_day.day_name | default: current_day.day_short }}, {{ current_day.date }}</strong></span>
+      <span class="value value--small lg:value--base portrait:value--xsmall lg:portrait:value--large no-shrink"><strong>{{ current_day.day_name | default: current_day.day_short }}, {{ current_day.date }}</strong></span>
     </div>
     <div class="flex flex--row flex--right flex--center-y gap--small portrait:flex--left">
       {% if current_day.note %}
@@ -43,7 +43,7 @@
         <div class="item">
           <div class="meta"></div>
           <div class="content">
-            <span class="value value--small lg:value--large portrait:value--small lg:portrait:value--base" data-clamp="1" data-clamp-portrait="2">&bull; {{ item }}</span>
+            <span class="value value--small lg:value--large portrait:value--small lg:portrait:value--large" data-clamp="1" data-clamp-portrait="2" data-clamp-lg-portrait="2">&bull; {{ item }}</span>
           </div>
         </div>
         {% endfor %}
@@ -67,18 +67,18 @@
   </div>
 
   {% if next_up.items and next_up.items.size > 0 %}
-  <div class="grid grid--cols-2 portrait:grid--cols-1 gap--small">
+  <div class="grid grid--cols-2 portrait:grid--cols-1 gap--small lg:portrait:grow">
     {% for item in next_up.items limit: 4 %}
     <div class="item">
       <div class="meta"></div>
-      <div class="content">
-        <span class="value value--xsmall lg:value--small portrait:value--xsmall lg:portrait:value--small" data-clamp="1" data-clamp-portrait="2">&bull; {{ item }}</span>
+      <div class="content grow">
+        <span class="value value--xsmall lg:value--small portrait:value--xsmall lg:portrait:value--base" data-clamp="1" data-clamp-portrait="2" data-clamp-lg-portrait="2">&bull; {{ item }}</span>
       </div>
     </div>
     {% endfor %}
   </div>
   {% else %}
-  <span class="value value--xsmall lg:value--small" data-clamp="2">
+  <span class="value value--xsmall lg:value--small lg:portrait:value--base" data-clamp="2">
     {{ next_up.summary }}
   </span>
   {% endif %}
