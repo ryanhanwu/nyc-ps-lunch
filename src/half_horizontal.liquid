@@ -11,14 +11,12 @@
   {% if no_menu or current_day == nil %}
   <span class="label label--gray 1bit:text--black lg:label--base">No school lunch menu available.</span>
   {% else %}
-  <div class="flex w--full gap--large">
+  <div class="columns gap--large">
     <!-- Today -->
-    <div class="column">
-      <div class="flex flex--col flex--left gap--small">
+      <div class="column gap--small">
         <span class="label label--underline lg:label--base">{{ current_day.status_label | default: "TODAY" }}</span>
         {% if current_day.items and current_day.items.size > 0 %}
-        <div class="flex" data-overflow="true" data-overflow-counter="true">
-          <div class="flex flex--col gap--small">
+          <div class="flex flex--col gap--small" data-overflow="true" data-overflow-counter="true">
             {% for item in current_day.items %}
             <div class="item">
               <div class="meta"></div>
@@ -28,12 +26,10 @@
             </div>
             {% endfor %}
           </div>
-        </div>
         {% else %}
         <span class="value value--small lg:value--base" data-clamp="2">{{ current_day.summary }}</span>
         {% endif %}
       </div>
-    </div>
 
     <!-- Tomorrow -->
     {% if next_up %}
