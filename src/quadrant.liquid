@@ -1,5 +1,5 @@
 <div class="layout layout--col layout--top layout--stretch-x gap--small lg:gap--medium portrait:gap--small">
-  <div class="flex flex--col flex--left flex--top gap--xsmall">
+  <div class="flex flex--col flex--left gap--small">
     <span class="title title--small lg:title--base">{{ selected_short }} Lunch</span>
     {% if current_day %}
     <span class="label label--small lg:label--base">{{ current_day.full_date }} &bull; {{ current_day.status_label | default: "TODAY" }}</span>
@@ -13,28 +13,28 @@
   {% else %}
   {% if current_day.items and current_day.items.size > 0 %}
   <div class="columns" data-overflow="true" data-overflow-max-cols="1" data-overflow-counter="true">
-    <div class="column gap--xsmall lg:gap--small">
+    <div class="column gap--small">
       {% for item in current_day.items %}
       <div class="item">
         <div class="meta"></div>
         <div class="content">
-          <span class="value value--xsmall lg:value--small portrait:value--xsmall lg:portrait:value--base" data-clamp="1" data-clamp-portrait="2" data-clamp-lg-portrait="2">&bull; {{ item }}</span>
+          <span class="value value--small lg:value--base" data-clamp="1" data-clamp-lg-portrait="2">&bull; {{ item }}</span>
         </div>
       </div>
       {% endfor %}
     </div>
   </div>
   {% else %}
-  <span class="value value--xsmall lg:value--small" data-clamp="2">{{ current_day.summary }}</span>
+  <span class="value value--small lg:value--base" data-clamp="2">{{ current_day.summary }}</span>
   {% endif %}
   {% if next_up %}
   {% if next_up.items and next_up.items.size > 0 %}
-  <span class="label label--gray 1bit:text--black label--small lg:label--base" data-clamp="2" data-clamp-portrait="2" data-clamp-lg-portrait="2">Tomorrow: {{ next_up.items | slice: 0, 2 | join: ", " }}</span>
+  <span class="label label--gray 1bit:text--black label--small lg:label--base" data-clamp="2" data-clamp-portrait="1" data-clamp-lg-portrait="2">Tomorrow: {{ next_up.items | slice: 0, 2 | join: ", " }}</span>
   {% elsif next_up.summary and next_up.summary != "" %}
-  <span class="label label--gray 1bit:text--black label--small lg:label--base" data-clamp="2" data-clamp-portrait="2" data-clamp-lg-portrait="2">Tomorrow: {{ next_up.summary }}</span>
+  <span class="label label--gray 1bit:text--black label--small lg:label--base" data-clamp="2" data-clamp-portrait="1" data-clamp-lg-portrait="2">Tomorrow: {{ next_up.summary }}</span>
   {% endif %}
   {% endif %}
   {% endif %}
 </div>
 
-{% render 'title_bar', svg_logo: svg_logo, title: selected_short, trmnl: trmnl, updated_at: updated_at %}
+{% render 'title_bar', svg_logo: svg_logo, title: selected_short, trmnl: trmnl %}
